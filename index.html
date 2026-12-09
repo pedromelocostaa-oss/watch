@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Watch&amp;Wine</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="claude:search" content="Sistema de gestão para quem compra e vende relógios: estoque com entradas e saídas, preços de compra e venda, fornecedores, meios de pagamento, fotos e um painel de resultados. Inclui uma vitrine onde clientes filtram relógios por marca, preço e ano, abrem a página de cada peça com textos sobre o modelo e a marca e enviam propostas. Visual da marca Watch&Wine: logo da taça com relógio, marrom madeira e areia, como um catálogo de adega.">
+<title>Sua Relojoaria</title>
+<link rel="icon" type="image/svg+xml" href="favicon-relogio.svg">
+<meta name="claude:search" content="Sistema de gestão para quem compra e vende relógios: estoque com entradas e saídas, preços de compra e venda, fornecedores, meios de pagamento, fotos e um painel de resultados. Inclui uma vitrine onde clientes filtram relógios por marca, preço e ano, abrem a página de cada peça com textos sobre o modelo e a marca e enviam propostas. Visual de estojo de relojoaria em bordô, aço e latão, como um catálogo de leilão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: relojoaria séria e calma; números exatos no painel, vitrine com ar de catálogo de leilão
-   IDEA: uma adega de relógios: a taça da logo, madeira e papel de rótulo
+   IDEA: o estojo de couro de um relojoeiro, cada peça na sua almofada
    PICTURE: a foto real de cada peça ou um mostrador desenhado com a cor certa; mostrador grande na vitrine
-   COLOUR and TYPE: a marca Watch&Wine: marrom madeira #4e3522 e areia #b6aea2, fundo off-white quente; Merriweather (como o nome na logo) + Manrope
+   COLOUR and TYPE: branco, tinta quase preta, couro bordô, aço escovado, latão só no preço; Merriweather + Manrope
    LAYOUT: barra fixa; vitrine em grade; painel com números no topo e gráficos; editor em gaveta lateral */
-:root{color-scheme:light dark;--bg:light-dark(#fbf9f6,#16110d);--ink:light-dark(#2a1c12,#f1e9de);--mut:light-dark(#74675a,#ad9f90);--line:light-dark(#e4ded4,#33291f);--card:light-dark(#f3efe8,#1f1813);--lea:light-dark(#4e3522,#8a5c39);--lea2:#4e3522;--sand:light-dark(#b6aea2,#2a1f17);--hink:light-dark(#4e3522,#efe3d2);--brass:light-dark(#6e4626,#d8bd98);--steel:light-dark(#b6aea2,#5d5348);--ok:light-dark(#2f6b4f,#7cc7a3);--warn:light-dark(#a3541c,#e6a066)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121011);--ink:light-dark(#1b1517,#f2edeb);--mut:light-dark(#6d6366,#a89ea1);--line:light-dark(#e7e2e3,#2d2729);--card:light-dark(#f6f4f4,#1b1719);--lea:light-dark(#5e1526,#7a2236);--lea2:#3f0c18;--sand:light-dark(#5e1526,#3f0c18);--hink:#fff;--brass:light-dark(#8a6220,#d4a85a);--steel:light-dark(#bfc6cc,#59616a);--ok:light-dark(#2f6b4f,#7cc7a3);--warn:light-dark(#a3541c,#e6a066)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -30,12 +30,12 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 <script>
 /* Versão estática de demonstração: os dados vêm de demo.json e as alterações ficam no localStorage deste navegador. */
 (()=>{if(window.claude)return;
-const KEY='ww-demo-v1',PK=['brand','model','ref','year','cond','kit','caseSize','material','movement','dialColor','askPrice','status','photos','ai','createdAt','updatedAt','sample'];
+const KEY='rel-demo-v1',PK=['brand','model','ref','year','cond','kit','caseSize','material','movement','dialColor','askPrice','status','photos','ai','createdAt','updatedAt','sample'];
 let D=null,P=null;const L={};
 const pubOf=c=>{const p={};for(const k of PK)if(c[k]!==undefined)p[k]=c[k];return p};
 const load=()=>P||(P=(async()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.inv){D=s;return D}}catch(e){}
  const list=await (await fetch('demo.json')).json();
- D={inv:{},pub:{},settings:{store:{name:'Watch&Wine',city:'Compra e venda de relógios',tagline:'',whatsapp:'',instagram:''}},proposals:{},propstatus:{}};
+ D={inv:{},pub:{},settings:{store:{name:'Sua Relojoaria',city:'Compra e venda de relógios',tagline:'',whatsapp:'',instagram:''}},proposals:{},propstatus:{}};
  for(const w of list){const c={...w};delete c.id;D.inv[w.id]=c;if(c.forSale&&c.status!=='vendido')D.pub[w.id]=pubOf(c)}return D})());
 let st=0;const save=()=>{clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},300)};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -49,7 +49,7 @@ const docRef=(c,id)=>({
  get:async()=>{await load();return one(c,id)},
  onSnapshot:f=>{const k=c+'/'+id;(L[k]=L[k]||[]).push(f);load().then(()=>f(one(c,id)));return()=>{}}});
 const db={collection:c=>({doc:id=>docRef(c,id),onSnapshot:f=>{(L[c]=L[c]||[]).push(f);load().then(()=>f(snap(c)));return()=>{}}}),doc:p=>{const[c,id]=p.split('/');return docRef(c,id)}};
-let adm=false;try{adm=localStorage.getItem('ww-admin')==='1'}catch(e){}
+let adm=false;try{adm=localStorage.getItem('rel-admin')==='1'}catch(e){}
 const user={canEdit:async()=>adm,isOwner:async()=>adm,id:async()=>'local'};
 window.WW_STATIC=true;
 window.claude={use:async n=>n==='db'?db:n==='user'?user:null};
@@ -61,7 +61,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?user:null};
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .tb{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px 20px;padding:8px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:21px/1.1 Merriweather,serif;min-height:44px}
-.logo img{height:34px;width:auto;flex:none}.logo span{font-weight:700;letter-spacing:.02em}
+.logo img{height:34px;width:auto;flex:none}.logo svg{width:30px;height:30px;flex:none}.logo span{font-weight:700;letter-spacing:.02em}
 .nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
 .nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut);white-space:nowrap}
 .nav a.on{color:var(--ink);background:var(--card)}
@@ -84,10 +84,10 @@ textarea{resize:vertical}:focus-visible{outline:2px solid var(--brass);outline-o
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:70;font-weight:600;max-width:90vw}
 .empty{padding:40px 20px;text-align:center;color:var(--mut);grid-column:1/-1}
 </style>
-<header class="top" id="top"><div class="tb"><span class="logo">Watch&amp;Wine</span></div></header>
+<header class="top" id="top"><div class="tb"><span class="logo">Sua Relojoaria</span></div></header>
 
 <style>
-.hero{background:var(--sand);background-image:radial-gradient(circle at 76% 42%,rgba(255,255,255,.22),transparent 55%);color:var(--hink)}
+.hero{background:var(--sand);background-image:radial-gradient(circle at 78% 40%,rgba(255,255,255,.13),transparent 52%),linear-gradient(135deg,#6a1a2c,#3f0c18 70%);color:var(--hink)}
 .hlogo{display:block;width:min(100%,420px);height:auto;margin:6px 0 4px}.ld{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ll{display:none}:root:not([data-theme=light]) .ld{display:block}}:root[data-theme=dark] .ll{display:none}:root[data-theme=dark] .ld{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -95,7 +95,7 @@ textarea{resize:vertical}:focus-visible{outline:2px solid var(--brass);outline-o
 .hero h1{font-size:clamp(38px,5.4vw,60px)}.kick{margin:0 0 10px;font-weight:600;opacity:.78}
 .hero p.lead{color:var(--hink);opacity:.88;max-width:46ch;font-size:17px;margin:16px 0 0}
 .hs{display:flex;gap:32px;margin:24px 0;flex-wrap:wrap}.hs b{display:block;font:34px/1 Merriweather,serif}.hs span{font-size:14px;opacity:.78}
-.hero .btn{background:var(--lea);color:#fff;border-color:var(--lea)}
+.hero .btn{background:#fff;color:#3f0c18;border-color:#fff}
 .hpic{justify-self:center;width:min(100%,380px);aspect-ratio:1;display:grid;place-items:center;text-decoration:none;filter:drop-shadow(0 24px 28px rgba(60,35,15,.38))}
 .hpic img{width:100%;height:100%;object-fit:cover;border-radius:24px}.hpic svg{width:92%}
 @media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hpic{width:min(70%,260px)}}
@@ -227,7 +227,7 @@ const BRANDS=['Rolex','Omega','Tudor','Cartier','Patek Philippe','Audemars Pigue
 const DIALS=['Preto','Azul','Branco','Prata','Cinza','Verde','Champanhe','Marrom','Salmão','Creme','Dourado','Madrepérola','Meteorito'];
 const MATS=['Aço','Ouro amarelo','Ouro branco','Ouro rosé','Aço e ouro','Titânio','Platina','Cerâmica','Bronze'];
 const PEND=[['nopreco','À venda sem preço'],['nofoto','À venda sem foto'],['noai','À venda sem texto da página'],['nocusto','Sem preço de compra'],['nodata','Sem mês de entrada'],['parado','À venda há 6 meses ou mais']];
-const LOGO='<img class="ll" src="mark.png" alt=""><img class="ld" src="mark-d.png" alt="">';
+const LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="1" width="10" height="7" rx="2" fill="#5e1526"/><rect x="11" y="24" width="10" height="7" rx="2" fill="#5e1526"/><circle cx="16" cy="16" r="11" fill="#5e1526"/><circle cx="16" cy="16" r="8" fill="#f4efe9"/><path d="M16 16 12 13.5M16 16l4.5-3" stroke="#3f0c18" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
 const S={db:null,user:null,me:'',admin:false,assets:null,sample:null,inv:[],pub:[],props:[],store:{},ready:{pub:false,inv:false,props:false},err:'',dirty:false,
  lf:{q:'',brand:'',price:'',dec:'',cond:'',sort:'new'},ef:{q:'',status:'',brand:'',sale:'',pend:'',sort:'new',page:0},lshow:48,client:false,period:'12m',pf:'nova',edit:null,imp:null,bulk:null};
@@ -295,7 +295,7 @@ function topbar(r){
  const n=S.props.filter(p=>p.status==='nova').length,cur=r.startsWith('r-')?'loja':r;
  const links=adm()?[['painel','Painel'],['estoque','Estoque'],['propostas','Propostas'+(n?`<span class="badge">${n}</span>`:'')],['loja','Vitrine'],['config','Configurações']]:[['loja','Acervo']];
  if(window.WW_STATIC&&!S.client)links.push(S.admin?['sair','Sair do painel']:['entrar','Área do lojista']);
- $('#top').innerHTML=`<div class="tb"><a class="logo" href="#loja">${LOGO}<span>${esc(S.store.name||'Watch&Wine')}</span></a><nav class="nav" aria-label="Seções">${links.map(([h,l])=>`<a href="#${h}" class="${cur===h?'on':''}">${l}</a>`).join('')}${adm()?'<a href="#loja" data-act="asclient">Ver como cliente</a>':''}</nav></div>`;
+ $('#top').innerHTML=`<div class="tb"><a class="logo" href="#loja">${LOGO}<span>${esc(S.store.name||'Sua Relojoaria')}</span></a><nav class="nav" aria-label="Seções">${links.map(([h,l])=>`<a href="#${h}" class="${cur===h?'on':''}">${l}</a>`).join('')}${adm()?'<a href="#loja" data-act="asclient">Ver como cliente</a>':''}</nav></div>`;
  $('#cbar').hidden=!S.client}
 
 /* ---------- vitrine ---------- */
@@ -307,7 +307,7 @@ function vLoja(){
  const decs=[...new Set(list.map(w=>+w.year).filter(y=>y>1800).map(y=>Math.floor(y/10)*10))].sort();
  const feat=[...list].filter(w=>w.status!=='reservado').sort((a,b)=>(!!b.ai?.modelo-!!a.ai?.modelo)||(num(b.askPrice)||0)-(num(a.askPrice)||0))[0];
  return `<section class="hero band"><div class="wrap"><div>
- <p class="kick">${esc(st.city||'Compra e venda de relógios')}</p><h1><span class="sr">${esc(st.name||'Watch&Wine')}</span><img class="hlogo ll" src="logo.png" alt=""><img class="hlogo ld" src="logo-d.png" alt=""></h1>
+ <p class="kick">${esc(st.city||'Compra e venda de relógios')}</p><h1>${esc(st.name||'Sua Relojoaria')}</h1>
  <p class="lead">${esc(st.tagline||'Relógios selecionados e conferidos um a um, com procedência e fotos reais. Escolha o seu, tire dúvidas e faça sua proposta.')}</p>
  <div class="hs"><div><b>${list.length}</b><span>relógios disponíveis</span></div><div><b>${brands.length}</b><span>${brands.length===1?'marca':'marcas'}</span></div></div>
  ${wa()?`<a class="btn" href="${wa('Olá! Vi o acervo e gostaria de conversar.')}" target="_blank" rel="noopener">Falar no WhatsApp</a>`:''}
@@ -320,7 +320,7 @@ function vLoja(){
  <select data-lf="cond" aria-label="Condição">${opt([['','Qualquer condição'],...COND.map(c=>[c,c])],S.lf.cond)}</select>
  <select data-lf="sort" aria-label="Ordenar">${opt([['new','Mais recentes'],['pa','Menor preço'],['pd','Maior preço'],['yd','Mais novos'],['ya','Mais antigos']],S.lf.sort)}</select></div>
  <p class="mut small" id="lcount"></p><div class="grid" id="lgrid"></div></div></section>
- <footer class="band foot"><div class="wrap"><span>${esc(st.name||'Watch&Wine')}</span><span class="mut">${esc([st.whatsapp&&'WhatsApp '+st.whatsapp,st.instagram].filter(Boolean).join(' · '))}</span></div></footer>`}
+ <footer class="band foot"><div class="wrap"><span>${esc(st.name||'Sua Relojoaria')}</span><span class="mut">${esc([st.whatsapp&&'WhatsApp '+st.whatsapp,st.instagram].filter(Boolean).join(' · '))}</span></div></footer>`}
 function lojaList(){
  const f=S.lf,q=norm(f.q);let l=avail().filter(w=>(!f.brand||w.brand===f.brand)&&(!f.cond||w.cond===f.cond)&&(!q||norm([w.brand,w.model,w.ref,w.year,w.dialColor,w.material].join(' ')).includes(q)));
  if(f.price){const[a,b]=f.price.split('-').map(Number);l=l.filter(w=>{const p=num(w.askPrice);return p!=null&&p>=a&&p<b})}
@@ -463,7 +463,7 @@ function vProps(){
 function vConfig(){
  const s=S.store;
  return `<div class="band"><div class="wrap narrow"><div class="ph1"><h1>Configurações</h1></div>
- <div class="box"><h2>Sua vitrine</h2><form id="sf"><div class="row">${F('Nome da loja','name',s.name,{ph:'Watch&Wine'})}${F('Linha acima do nome','city',s.city,{ph:'Compra e venda de relógios · São Paulo'})}${F('WhatsApp com DDD','whatsapp',s.whatsapp,{ph:'11 99999-9999'})}${F('Instagram','instagram',s.instagram,{ph:'@seuperfil'})}${F('Frase de apresentação','tagline',s.tagline,{type:'area',full:true,rows:3})}</div><div class="acts"><button class="btn pri" type="submit">Salvar</button><span id="sfout" class="mut small" role="status"></span></div></form></div>
+ <div class="box"><h2>Sua vitrine</h2><form id="sf"><div class="row">${F('Nome da loja','name',s.name,{ph:'Sua Relojoaria'})}${F('Linha acima do nome','city',s.city,{ph:'Compra e venda de relógios · São Paulo'})}${F('WhatsApp com DDD','whatsapp',s.whatsapp,{ph:'11 99999-9999'})}${F('Instagram','instagram',s.instagram,{ph:'@seuperfil'})}${F('Frase de apresentação','tagline',s.tagline,{type:'area',full:true,rows:3})}</div><div class="acts"><button class="btn pri" type="submit">Salvar</button><span id="sfout" class="mut small" role="status"></span></div></form></div>
  <div class="box"><h2>Importar planilha</h2><p class="mut">No Excel ou Google Sheets, salve como CSV e envie o arquivo, ou copie as células (com a linha de títulos) e cole abaixo. Reconheço colunas como Marca, Modelo, Referência, Ano, Código, Fornecedor, Onde comprou, Mês de entrada, Preço de compra, Pagamento da compra, Preço anunciado, À venda, Status, Mês de venda, Valor vendido, Pagamento da venda e Comprador. Valores como “R$ 12.500,00” e datas como “03/2024” ou “mar/24” são entendidos.</p>
  <div class="row"><label class="fld full"><span>Arquivo CSV</span><input type="file" accept=".csv,.tsv,.txt,text/csv" id="csvf"></label><label class="fld full"><span>Ou cole aqui</span><textarea id="csvt" rows="6" placeholder="Marca;Modelo;Referência;Mês de entrada;Preço de compra…"></textarea></label></div>
  <div class="acts"><button class="btn" data-act="iprev">Ler planilha</button><button class="btn pri" data-act="imp" id="impb" disabled>Importar</button></div><div id="impout" class="small" role="status" style="margin-top:12px"></div></div>
@@ -608,7 +608,7 @@ document.addEventListener('click',async e=>{
  if(a==='lb'){S.lf.brand=t.dataset.v;S.lshow=48;renderGrid()}
  else if(a==='lmore'){S.lshow+=48;renderGrid()}
  else if(a==='demo')loadDemo(t);
- else if(a==='reset'){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Confirmar: apagar minhas alterações';return}try{localStorage.removeItem('ww-demo-v1')}catch(e){}location.reload()}
+ else if(a==='reset'){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Confirmar: apagar minhas alterações';return}try{localStorage.removeItem('rel-demo-v1')}catch(e){}location.reload()}
  else if(a==='asclient'){e.preventDefault();if(S.edit)closeEd();if(!S.client)S.from=ADM.includes(last)?last:'painel';S.client=true;const h=id?'r-'+id:'loja';if(location.hash.slice(1)===h)render(true);else location.hash=h}
  else if(a==='client-off'){S.client=false;location.hash=S.from||'painel';render(true)}
  else if(a==='lbrand'){e.preventDefault();S.lf.brand=t.dataset.v;S.lshow=48;location.hash='loja'}
@@ -642,7 +642,7 @@ document.addEventListener('click',async e=>{
   t.disabled=true;const ws=S.inv.filter(w=>w.sample);
   try{let k=0;for(const w of ws){await delWatch(w.id);if(++k%10===0)t.textContent=`Apagando… ${k} de ${ws.length}`;await sleep(60)}toast('Relógios de demonstração apagados')}catch{toast('Parte dos exemplos não foi apagada. Tente de novo.')}}
 });
-const gate=()=>{const h=location.hash.slice(1);if(!window.WW_STATIC||(h!=='entrar'&&h!=='sair'))return false;try{h==='entrar'?localStorage.setItem('ww-admin','1'):localStorage.removeItem('ww-admin')}catch(e){}history.replaceState(null,'',location.pathname+(h==='entrar'?'#painel':'#loja'));location.reload();return true};
+const gate=()=>{const h=location.hash.slice(1);if(!window.WW_STATIC||(h!=='entrar'&&h!=='sair'))return false;try{h==='entrar'?localStorage.setItem('rel-admin','1'):localStorage.removeItem('rel-admin')}catch(e){}history.replaceState(null,'',location.pathname+(h==='entrar'?'#painel':'#loja'));location.reload();return true};
 gate();
 window.addEventListener('hashchange',()=>{if(gate())return;if(S.edit)closeEd();render()});
 

@@ -1,9 +1,8 @@
-# Watch&Wine
+# Sistema de gestão e vitrine para relojoarias (demonstração)
 
-Sistema de gestão e vitrine de relógios (demonstração).
-
-- `index.html`: o app inteiro (vitrine, página de cada relógio, painel, estoque, propostas e configurações).
+- `/` (`index.html`): versão sem marca, com o nome genérico "Sua Relojoaria" (dá para trocar em Configurações).
+- `/watchandwine` (`watchandwine.html`): versão personalizada da Watch&Wine.
 - `demo.json`: acervo de demonstração com 500 relógios hipotéticos.
-- Site estático: sem build e sem servidor. Na Vercel, importe o repositório com o preset "Other" e deixe os campos de build vazios.
+- Site estático: sem build e sem servidor. Na Vercel, preset "Other" com os campos de build vazios.
 
-Nesta versão de demonstração, as alterações e propostas ficam salvas só no navegador de quem usa (localStorage). O link "Área do lojista" abre o painel.
+As alterações e propostas ficam salvas só no navegador de quem usa (localStorage), separadas por versão. O link "Área do lojista" abre o painel.
